@@ -1,0 +1,58 @@
+[
+  {
+    "query": "Python NLP retrieval augmented generation AI assistant",
+    "relevant_job_ids": [
+      "SYN-001",
+      "SYN-011",
+      "SYN-021",
+      "SYN-031",
+      "SYN-041",
+      "SYN-051"
+    ]
+  },
+  {
+    "query": "SQL dashboards product metrics data analysis",
+    "relevant_job_ids": [
+      "SYN-002",
+      "SYN-006",
+      "SYN-008",
+      "SYN-012",
+      "SYN-016",
+      "SYN-018",
+      "SYN-022",
+      "SYN-026",
+      "SYN-028",
+      "SYN-032",
+      "SYN-036",
+      "SYN-038",
+      "SYN-042",
+      "SYN-046",
+      "SYN-048",
+      "SYN-052",
+      "SYN-056",
+      "SYN-058"
+    ]
+  },
+  {
+    "query": "accessible web interface React frontend",
+    "relevant_job_ids": [
+      "SYN-004",
+      "SYN-014",
+      "SYN-024",
+      "SYN-034",
+      "SYN-044",
+      "SYN-054"
+    ]
+  },
+  {
+    "query": "Python API backend services database",
+    "relevant_job_ids": [
+      "SYN-003",
+      "SYN-013",
+      "SYN-023",
+      "SYN-033",
+      "SYN-043",
+      "SYN-053"
+    ]
+  }
+]

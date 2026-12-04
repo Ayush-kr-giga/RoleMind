@@ -1,0 +1,1190 @@
+[
+  {
+    "id": "SYN-001",
+    "title": "Intern AI Engineer",
+    "company": "Northstar Labs",
+    "description": "Build retrieval-augmented assistants, evaluate model responses, and ship reliable Python services. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "NLP",
+      "machine learning"
+    ],
+    "experience_level": "Intern",
+    "location": "Bangalore, India",
+    "job_type": "Internship",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-002",
+    "title": "Entry Data Scientist",
+    "company": "Northstar Labs",
+    "description": "Analyze product data, design experiments, train predictive models, and communicate findings. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "statistics",
+      "pandas",
+      "machine learning"
+    ],
+    "experience_level": "Entry",
+    "location": "Remote",
+    "job_type": "Full-time",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-003",
+    "title": "Junior Backend Engineer",
+    "company": "Juniper Systems",
+    "description": "Build maintainable backend services, integrate APIs, and improve database performance. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "SQL",
+      "REST APIs",
+      "Git"
+    ],
+    "experience_level": "Junior",
+    "location": "Hyderabad, India",
+    "job_type": "Full-time",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-004",
+    "title": "Mid Frontend Engineer",
+    "company": "Juniper Systems",
+    "description": "Create accessible web interfaces and collaborate with design and backend teams. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "HTML",
+      "CSS",
+      "accessibility"
+    ],
+    "experience_level": "Mid",
+    "location": "Mumbai, India",
+    "job_type": "Contract",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-005",
+    "title": "Intern Machine Learning Engineer",
+    "company": "Aster Digital",
+    "description": "Develop machine learning pipelines, deploy models, and monitor their quality in production. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "scikit-learn",
+      "MLOps",
+      "Docker"
+    ],
+    "experience_level": "Intern",
+    "location": "Pune, India",
+    "job_type": "Internship",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-006",
+    "title": "Entry Data Analyst",
+    "company": "Aster Digital",
+    "description": "Build dashboards, investigate business questions, and share clear data insights. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "Python",
+      "Tableau",
+      "Excel",
+      "statistics"
+    ],
+    "experience_level": "Entry",
+    "location": "Delhi, India",
+    "job_type": "Full-time",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-007",
+    "title": "Junior Cloud Engineer",
+    "company": "Bluebird AI",
+    "description": "Automate cloud infrastructure, improve reliability, and support secure deployments. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "AWS",
+      "Python",
+      "Linux",
+      "Terraform",
+      "networking"
+    ],
+    "experience_level": "Junior",
+    "location": "Bangalore, India",
+    "job_type": "Contract",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-008",
+    "title": "Mid Product Analyst",
+    "company": "Bluebird AI",
+    "description": "Measure product outcomes, evaluate experiments, and partner with product managers. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "experimentation",
+      "analytics",
+      "communication"
+    ],
+    "experience_level": "Mid",
+    "location": "Remote",
+    "job_type": "Full-time",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-009",
+    "title": "Intern Cybersecurity Analyst",
+    "company": "Cedar Analytics",
+    "description": "Investigate security signals, document risks, and strengthen application defenses. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Linux",
+      "networking",
+      "Python",
+      "security",
+      "incident response"
+    ],
+    "experience_level": "Intern",
+    "location": "Hyderabad, India",
+    "job_type": "Internship",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-010",
+    "title": "Entry QA Automation Engineer",
+    "company": "Cedar Analytics",
+    "description": "Write automated tests, find regressions, and improve release confidence. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "Selenium",
+      "API testing",
+      "Git",
+      "CI/CD"
+    ],
+    "experience_level": "Entry",
+    "location": "Mumbai, India",
+    "job_type": "Contract",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-011",
+    "title": "Junior AI Engineer",
+    "company": "Orbit Works",
+    "description": "Build retrieval-augmented assistants, evaluate model responses, and ship reliable Python services. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "NLP",
+      "machine learning"
+    ],
+    "experience_level": "Junior",
+    "location": "Delhi, India",
+    "job_type": "Full-time",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-012",
+    "title": "Mid Data Scientist",
+    "company": "Orbit Works",
+    "description": "Analyze product data, design experiments, train predictive models, and communicate findings. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "statistics",
+      "pandas",
+      "machine learning"
+    ],
+    "experience_level": "Mid",
+    "location": "Bangalore, India",
+    "job_type": "Full-time",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-013",
+    "title": "Intern Backend Engineer",
+    "company": "Northstar Labs",
+    "description": "Build maintainable backend services, integrate APIs, and improve database performance. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "SQL",
+      "REST APIs",
+      "Git"
+    ],
+    "experience_level": "Intern",
+    "location": "Remote",
+    "job_type": "Internship",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-014",
+    "title": "Entry Frontend Engineer",
+    "company": "Northstar Labs",
+    "description": "Create accessible web interfaces and collaborate with design and backend teams. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "HTML",
+      "CSS",
+      "accessibility"
+    ],
+    "experience_level": "Entry",
+    "location": "Hyderabad, India",
+    "job_type": "Full-time",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-015",
+    "title": "Junior Machine Learning Engineer",
+    "company": "Juniper Systems",
+    "description": "Develop machine learning pipelines, deploy models, and monitor their quality in production. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "scikit-learn",
+      "MLOps",
+      "Docker"
+    ],
+    "experience_level": "Junior",
+    "location": "Mumbai, India",
+    "job_type": "Full-time",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-016",
+    "title": "Mid Data Analyst",
+    "company": "Juniper Systems",
+    "description": "Build dashboards, investigate business questions, and share clear data insights. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "Python",
+      "Tableau",
+      "Excel",
+      "statistics"
+    ],
+    "experience_level": "Mid",
+    "location": "Pune, India",
+    "job_type": "Contract",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-017",
+    "title": "Intern Cloud Engineer",
+    "company": "Aster Digital",
+    "description": "Automate cloud infrastructure, improve reliability, and support secure deployments. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "AWS",
+      "Python",
+      "Linux",
+      "Terraform",
+      "networking"
+    ],
+    "experience_level": "Intern",
+    "location": "Delhi, India",
+    "job_type": "Internship",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-018",
+    "title": "Entry Product Analyst",
+    "company": "Aster Digital",
+    "description": "Measure product outcomes, evaluate experiments, and partner with product managers. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "experimentation",
+      "analytics",
+      "communication"
+    ],
+    "experience_level": "Entry",
+    "location": "Bangalore, India",
+    "job_type": "Full-time",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-019",
+    "title": "Junior Cybersecurity Analyst",
+    "company": "Bluebird AI",
+    "description": "Investigate security signals, document risks, and strengthen application defenses. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Linux",
+      "networking",
+      "Python",
+      "security",
+      "incident response"
+    ],
+    "experience_level": "Junior",
+    "location": "Remote",
+    "job_type": "Contract",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-020",
+    "title": "Mid QA Automation Engineer",
+    "company": "Bluebird AI",
+    "description": "Write automated tests, find regressions, and improve release confidence. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "Selenium",
+      "API testing",
+      "Git",
+      "CI/CD"
+    ],
+    "experience_level": "Mid",
+    "location": "Hyderabad, India",
+    "job_type": "Full-time",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-021",
+    "title": "Intern AI Engineer",
+    "company": "Cedar Analytics",
+    "description": "Build retrieval-augmented assistants, evaluate model responses, and ship reliable Python services. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "NLP",
+      "machine learning"
+    ],
+    "experience_level": "Intern",
+    "location": "Pune, India",
+    "job_type": "Internship",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-022",
+    "title": "Entry Data Scientist",
+    "company": "Cedar Analytics",
+    "description": "Analyze product data, design experiments, train predictive models, and communicate findings. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "statistics",
+      "pandas",
+      "machine learning"
+    ],
+    "experience_level": "Entry",
+    "location": "Delhi, India",
+    "job_type": "Contract",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-023",
+    "title": "Junior Backend Engineer",
+    "company": "Orbit Works",
+    "description": "Build maintainable backend services, integrate APIs, and improve database performance. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "SQL",
+      "REST APIs",
+      "Git"
+    ],
+    "experience_level": "Junior",
+    "location": "Bangalore, India",
+    "job_type": "Full-time",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-024",
+    "title": "Mid Frontend Engineer",
+    "company": "Orbit Works",
+    "description": "Create accessible web interfaces and collaborate with design and backend teams. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "HTML",
+      "CSS",
+      "accessibility"
+    ],
+    "experience_level": "Mid",
+    "location": "Remote",
+    "job_type": "Full-time",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-025",
+    "title": "Intern Machine Learning Engineer",
+    "company": "Northstar Labs",
+    "description": "Develop machine learning pipelines, deploy models, and monitor their quality in production. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "scikit-learn",
+      "MLOps",
+      "Docker"
+    ],
+    "experience_level": "Intern",
+    "location": "Hyderabad, India",
+    "job_type": "Internship",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-026",
+    "title": "Entry Data Analyst",
+    "company": "Northstar Labs",
+    "description": "Build dashboards, investigate business questions, and share clear data insights. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "Python",
+      "Tableau",
+      "Excel",
+      "statistics"
+    ],
+    "experience_level": "Entry",
+    "location": "Mumbai, India",
+    "job_type": "Full-time",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-027",
+    "title": "Junior Cloud Engineer",
+    "company": "Juniper Systems",
+    "description": "Automate cloud infrastructure, improve reliability, and support secure deployments. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "AWS",
+      "Python",
+      "Linux",
+      "Terraform",
+      "networking"
+    ],
+    "experience_level": "Junior",
+    "location": "Pune, India",
+    "job_type": "Full-time",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-028",
+    "title": "Mid Product Analyst",
+    "company": "Juniper Systems",
+    "description": "Measure product outcomes, evaluate experiments, and partner with product managers. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "experimentation",
+      "analytics",
+      "communication"
+    ],
+    "experience_level": "Mid",
+    "location": "Delhi, India",
+    "job_type": "Contract",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-029",
+    "title": "Intern Cybersecurity Analyst",
+    "company": "Aster Digital",
+    "description": "Investigate security signals, document risks, and strengthen application defenses. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Linux",
+      "networking",
+      "Python",
+      "security",
+      "incident response"
+    ],
+    "experience_level": "Intern",
+    "location": "Bangalore, India",
+    "job_type": "Internship",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-030",
+    "title": "Entry QA Automation Engineer",
+    "company": "Aster Digital",
+    "description": "Write automated tests, find regressions, and improve release confidence. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "Selenium",
+      "API testing",
+      "Git",
+      "CI/CD"
+    ],
+    "experience_level": "Entry",
+    "location": "Remote",
+    "job_type": "Full-time",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-031",
+    "title": "Junior AI Engineer",
+    "company": "Bluebird AI",
+    "description": "Build retrieval-augmented assistants, evaluate model responses, and ship reliable Python services. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "NLP",
+      "machine learning"
+    ],
+    "experience_level": "Junior",
+    "location": "Mumbai, India",
+    "job_type": "Contract",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-032",
+    "title": "Mid Data Scientist",
+    "company": "Bluebird AI",
+    "description": "Analyze product data, design experiments, train predictive models, and communicate findings. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "statistics",
+      "pandas",
+      "machine learning"
+    ],
+    "experience_level": "Mid",
+    "location": "Pune, India",
+    "job_type": "Full-time",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-033",
+    "title": "Intern Backend Engineer",
+    "company": "Cedar Analytics",
+    "description": "Build maintainable backend services, integrate APIs, and improve database performance. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "SQL",
+      "REST APIs",
+      "Git"
+    ],
+    "experience_level": "Intern",
+    "location": "Delhi, India",
+    "job_type": "Internship",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-034",
+    "title": "Entry Frontend Engineer",
+    "company": "Cedar Analytics",
+    "description": "Create accessible web interfaces and collaborate with design and backend teams. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "HTML",
+      "CSS",
+      "accessibility"
+    ],
+    "experience_level": "Entry",
+    "location": "Bangalore, India",
+    "job_type": "Contract",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-035",
+    "title": "Junior Machine Learning Engineer",
+    "company": "Orbit Works",
+    "description": "Develop machine learning pipelines, deploy models, and monitor their quality in production. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "scikit-learn",
+      "MLOps",
+      "Docker"
+    ],
+    "experience_level": "Junior",
+    "location": "Remote",
+    "job_type": "Full-time",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-036",
+    "title": "Mid Data Analyst",
+    "company": "Orbit Works",
+    "description": "Build dashboards, investigate business questions, and share clear data insights. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "Python",
+      "Tableau",
+      "Excel",
+      "statistics"
+    ],
+    "experience_level": "Mid",
+    "location": "Hyderabad, India",
+    "job_type": "Full-time",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-037",
+    "title": "Intern Cloud Engineer",
+    "company": "Northstar Labs",
+    "description": "Automate cloud infrastructure, improve reliability, and support secure deployments. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "AWS",
+      "Python",
+      "Linux",
+      "Terraform",
+      "networking"
+    ],
+    "experience_level": "Intern",
+    "location": "Mumbai, India",
+    "job_type": "Internship",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-038",
+    "title": "Entry Product Analyst",
+    "company": "Northstar Labs",
+    "description": "Measure product outcomes, evaluate experiments, and partner with product managers. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "experimentation",
+      "analytics",
+      "communication"
+    ],
+    "experience_level": "Entry",
+    "location": "Pune, India",
+    "job_type": "Full-time",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-039",
+    "title": "Junior Cybersecurity Analyst",
+    "company": "Juniper Systems",
+    "description": "Investigate security signals, document risks, and strengthen application defenses. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Linux",
+      "networking",
+      "Python",
+      "security",
+      "incident response"
+    ],
+    "experience_level": "Junior",
+    "location": "Delhi, India",
+    "job_type": "Full-time",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-040",
+    "title": "Mid QA Automation Engineer",
+    "company": "Juniper Systems",
+    "description": "Write automated tests, find regressions, and improve release confidence. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "Selenium",
+      "API testing",
+      "Git",
+      "CI/CD"
+    ],
+    "experience_level": "Mid",
+    "location": "Bangalore, India",
+    "job_type": "Contract",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-041",
+    "title": "Intern AI Engineer",
+    "company": "Aster Digital",
+    "description": "Build retrieval-augmented assistants, evaluate model responses, and ship reliable Python services. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "NLP",
+      "machine learning"
+    ],
+    "experience_level": "Intern",
+    "location": "Hyderabad, India",
+    "job_type": "Internship",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-042",
+    "title": "Entry Data Scientist",
+    "company": "Aster Digital",
+    "description": "Analyze product data, design experiments, train predictive models, and communicate findings. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "statistics",
+      "pandas",
+      "machine learning"
+    ],
+    "experience_level": "Entry",
+    "location": "Mumbai, India",
+    "job_type": "Full-time",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-043",
+    "title": "Junior Backend Engineer",
+    "company": "Bluebird AI",
+    "description": "Build maintainable backend services, integrate APIs, and improve database performance. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "SQL",
+      "REST APIs",
+      "Git"
+    ],
+    "experience_level": "Junior",
+    "location": "Pune, India",
+    "job_type": "Contract",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-044",
+    "title": "Mid Frontend Engineer",
+    "company": "Bluebird AI",
+    "description": "Create accessible web interfaces and collaborate with design and backend teams. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "HTML",
+      "CSS",
+      "accessibility"
+    ],
+    "experience_level": "Mid",
+    "location": "Delhi, India",
+    "job_type": "Full-time",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-045",
+    "title": "Intern Machine Learning Engineer",
+    "company": "Cedar Analytics",
+    "description": "Develop machine learning pipelines, deploy models, and monitor their quality in production. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "scikit-learn",
+      "MLOps",
+      "Docker"
+    ],
+    "experience_level": "Intern",
+    "location": "Bangalore, India",
+    "job_type": "Internship",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-046",
+    "title": "Entry Data Analyst",
+    "company": "Cedar Analytics",
+    "description": "Build dashboards, investigate business questions, and share clear data insights. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "Python",
+      "Tableau",
+      "Excel",
+      "statistics"
+    ],
+    "experience_level": "Entry",
+    "location": "Remote",
+    "job_type": "Contract",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-047",
+    "title": "Junior Cloud Engineer",
+    "company": "Orbit Works",
+    "description": "Automate cloud infrastructure, improve reliability, and support secure deployments. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "AWS",
+      "Python",
+      "Linux",
+      "Terraform",
+      "networking"
+    ],
+    "experience_level": "Junior",
+    "location": "Hyderabad, India",
+    "job_type": "Full-time",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-048",
+    "title": "Mid Product Analyst",
+    "company": "Orbit Works",
+    "description": "Measure product outcomes, evaluate experiments, and partner with product managers. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "experimentation",
+      "analytics",
+      "communication"
+    ],
+    "experience_level": "Mid",
+    "location": "Mumbai, India",
+    "job_type": "Full-time",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-049",
+    "title": "Intern Cybersecurity Analyst",
+    "company": "Northstar Labs",
+    "description": "Investigate security signals, document risks, and strengthen application defenses. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Linux",
+      "networking",
+      "Python",
+      "security",
+      "incident response"
+    ],
+    "experience_level": "Intern",
+    "location": "Pune, India",
+    "job_type": "Internship",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-050",
+    "title": "Entry QA Automation Engineer",
+    "company": "Northstar Labs",
+    "description": "Write automated tests, find regressions, and improve release confidence. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "Selenium",
+      "API testing",
+      "Git",
+      "CI/CD"
+    ],
+    "experience_level": "Entry",
+    "location": "Delhi, India",
+    "job_type": "Full-time",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-051",
+    "title": "Junior AI Engineer",
+    "company": "Juniper Systems",
+    "description": "Build retrieval-augmented assistants, evaluate model responses, and ship reliable Python services. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "NLP",
+      "machine learning"
+    ],
+    "experience_level": "Junior",
+    "location": "Remote",
+    "job_type": "Full-time",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-052",
+    "title": "Mid Data Scientist",
+    "company": "Juniper Systems",
+    "description": "Analyze product data, design experiments, train predictive models, and communicate findings. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "statistics",
+      "pandas",
+      "machine learning"
+    ],
+    "experience_level": "Mid",
+    "location": "Hyderabad, India",
+    "job_type": "Contract",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-053",
+    "title": "Intern Backend Engineer",
+    "company": "Aster Digital",
+    "description": "Build maintainable backend services, integrate APIs, and improve database performance. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "SQL",
+      "REST APIs",
+      "Git"
+    ],
+    "experience_level": "Intern",
+    "location": "Mumbai, India",
+    "job_type": "Internship",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-054",
+    "title": "Entry Frontend Engineer",
+    "company": "Aster Digital",
+    "description": "Create accessible web interfaces and collaborate with design and backend teams. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "HTML",
+      "CSS",
+      "accessibility"
+    ],
+    "experience_level": "Entry",
+    "location": "Pune, India",
+    "job_type": "Full-time",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-055",
+    "title": "Junior Machine Learning Engineer",
+    "company": "Bluebird AI",
+    "description": "Develop machine learning pipelines, deploy models, and monitor their quality in production. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "scikit-learn",
+      "MLOps",
+      "Docker"
+    ],
+    "experience_level": "Junior",
+    "location": "Delhi, India",
+    "job_type": "Contract",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-056",
+    "title": "Mid Data Analyst",
+    "company": "Bluebird AI",
+    "description": "Build dashboards, investigate business questions, and share clear data insights. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "Python",
+      "Tableau",
+      "Excel",
+      "statistics"
+    ],
+    "experience_level": "Mid",
+    "location": "Bangalore, India",
+    "job_type": "Full-time",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-057",
+    "title": "Intern Cloud Engineer",
+    "company": "Cedar Analytics",
+    "description": "Automate cloud infrastructure, improve reliability, and support secure deployments. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "AWS",
+      "Python",
+      "Linux",
+      "Terraform",
+      "networking"
+    ],
+    "experience_level": "Intern",
+    "location": "Remote",
+    "job_type": "Internship",
+    "salary_min": 600000,
+    "salary_max": 950000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-058",
+    "title": "Entry Product Analyst",
+    "company": "Cedar Analytics",
+    "description": "Measure product outcomes, evaluate experiments, and partner with product managers. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "SQL",
+      "experimentation",
+      "analytics",
+      "communication"
+    ],
+    "experience_level": "Entry",
+    "location": "Hyderabad, India",
+    "job_type": "Contract",
+    "salary_min": 700000,
+    "salary_max": 1100000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-059",
+    "title": "Junior Cybersecurity Analyst",
+    "company": "Orbit Works",
+    "description": "Investigate security signals, document risks, and strengthen application defenses. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Linux",
+      "networking",
+      "Python",
+      "security",
+      "incident response"
+    ],
+    "experience_level": "Junior",
+    "location": "Mumbai, India",
+    "job_type": "Full-time",
+    "salary_min": 800000,
+    "salary_max": 1250000,
+    "active": true,
+    "synthetic": true
+  },
+  {
+    "id": "SYN-060",
+    "title": "Mid QA Automation Engineer",
+    "company": "Orbit Works",
+    "description": "Write automated tests, find regressions, and improve release confidence. Work with a supportive team. Synthetic demonstration listing for learning only.",
+    "required_skills": [
+      "Python",
+      "Selenium",
+      "API testing",
+      "Git",
+      "CI/CD"
+    ],
+    "experience_level": "Mid",
+    "location": "Pune, India",
+    "job_type": "Full-time",
+    "salary_min": 900000,
+    "salary_max": 1400000,
+    "active": true,
+    "synthetic": true
+  }
+]
