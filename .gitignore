@@ -4,4 +4,4 @@ __pycache__/
 *.py[cod]
 *.db
 .cache/
-.streamlit/
+.streamlit/secrets.toml
