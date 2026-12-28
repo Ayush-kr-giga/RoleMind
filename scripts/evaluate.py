@@ -1,34 +1,50 @@
-"""Run small retrieval and deterministic ranking checks."""
+"""Evaluate deterministic ranking on small synthetic, labeled fixtures."""
+import argparse
 import json
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from types import SimpleNamespace
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from config import DATA_DIR
-from services.ingestion import ingest_jobs
-from services.retrieval import search_jobs
+from schemas import Resume, JobPreferences, Requirements
 from services.ranking import rank_job
 
-def precision_at_k(ids, relevant, k): return sum(x in relevant for x in ids[:k])/max(k,1)
+def precision_at_k(ids, relevant, k=5):
+    return sum(i in relevant for i in ids[:k]) / k
+
 def reciprocal_rank(ids, relevant):
-    return next((1/(i+1) for i,x in enumerate(ids) if x in relevant),0.0)
+    return next((1/(i+1) for i,x in enumerate(ids) if x in relevant),0)
 
 def main():
-    ingest_jobs(DATA_DIR/"sample_jobs.json")
-    labels=json.loads((DATA_DIR/"evaluation_data.json").read_text())
-    profile=SimpleNamespace(name="Evaluation candidate",skills=["Python","NLP","machine learning","PyTorch"],years_experience=0)
-    p_at=[]; mrr=[]
-    for case in labels:
-        results=search_jobs(case["query"],top_k=10); ids=[x.job.id for x in results]; relevant=set(case["relevant_job_ids"])
-        p_at.append(precision_at_k(ids,relevant,5)); mrr.append(reciprocal_rank(ids,relevant))
-        print(f"{case['query']}: P@5={p_at[-1]:.3f} MRR={mrr[-1]:.3f} Top={[x.job.id for x in results[:3]]}")
-    print(f"Mean P@5: {sum(p_at)/len(p_at):.3f}; Mean Reciprocal Rank: {sum(mrr)/len(mrr):.3f}")
-    jobs={j.id:j for j in __import__("services.ingestion",fromlist=["get_active_jobs"]).get_active_jobs()}
-    sample=rank_job(profile,jobs["SYN-001"],.9)
-    print("Ranking bounds/ordering: ",end="")
-    assert 0 <= sample.score <= 100
-    better=rank_job(profile,jobs["SYN-001"],.9); worse=rank_job(SimpleNamespace(**{**profile.__dict__,"skills":[]}),jobs["SYN-001"],.9)
-    assert better.score>worse.score
-    print("passed")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--semantic",action="store_true",help="Include local embedding similarity")
+    args = parser.parse_args()
+    records = json.loads((DATA_DIR/"sample_jobs.json").read_text())
+    labels = json.loads((DATA_DIR/"evaluation_data.json").read_text())
+    profiles = [
+        Resume(skills=["Python","PyTorch","NLP","machine learning"],years_experience=0),
+        Resume(skills=["SQL","Python","pandas","statistics"],years_experience=1),
+        Resume(skills=["React","JavaScript","HTML","CSS"],years_experience=1),
+        Resume(skills=["Python","FastAPI","SQL","Git"],years_experience=1)]
+    all_p, all_rr = [], []
+    for case,profile in zip(labels,profiles):
+        jobs = [SimpleNamespace(**r, preferred_skills=[], workplace_type=None,
+                 requirements=Requirements(experience_kind="fresher" if r["experience_level"]=="Intern"
+                 else "unspecified").model_dump()) for r in records]
+        similarities = [None]*len(jobs)
+        if args.semantic:
+            from services.embeddings import encode, job_text
+            vectors = encode([" ".join(profile.skills),*[job_text(j) for j in jobs]])
+            similarities = [float(v) for v in vectors[1:] @ vectors[0]]
+        ranked = [rank_job(profile,JobPreferences(),j,s) for j,s in zip(jobs,similarities)]
+        ranked.sort(key=lambda r:(-r.score,r.job.id))
+        ids = [r.job.id for r in ranked if r.eligibility != "ineligible"]
+        relevant = set(case["relevant_job_ids"])
+        p, rr = precision_at_k(ids,relevant), reciprocal_rank(ids,relevant)
+        all_p.append(p); all_rr.append(rr)
+        print(f"{case['query']} P@5={p:.3f} RR={rr:.3f}")
+    print(f"Mean P@5={sum(all_p)/len(all_p):.3f} MRR={sum(all_rr)/len(all_rr):.3f}")
+    print("Synthetic fixture results are not a production quality benchmark.")
 
-if __name__=="__main__": main()
+if __name__ == "__main__":
+    main()

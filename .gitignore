@@ -3,5 +3,10 @@
 __pycache__/
 *.py[cod]
 *.db
+*.db-*
 .cache/
 .streamlit/secrets.toml
+.pytest_cache/
+*.pdf
+*.docx
+uploads/

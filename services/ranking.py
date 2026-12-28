@@ -1,39 +1,49 @@
-"""Deterministic candidate-to-job scoring. LLMs never compute these scores."""
+"""Deterministic compatibility heuristics with missing-data normalization."""
 from dataclasses import dataclass
-from models import CandidateProfile, Job
+from services.skills import skill_set
+from services.eligibility import evaluate
 
-WEIGHTS = {"skill": .35, "semantic": .30, "experience": .15, "preference": .10, "location": .10}
+WEIGHTS = {"skills":.40,"experience":.20,"semantic":.20,"preferences":.15,"education":.05}
 
 @dataclass
 class RankedJob:
-    job: Job
+    job: object
     score: float
-    breakdown: dict[str, float]
+    breakdown: dict
     matching_skills: list[str]
     missing_skills: list[str]
+    eligibility: str
+    checks: dict
+    explanation: str
 
-def rank_job(profile: CandidateProfile | dict, job: Job, semantic_similarity: float = 0.0, weights: dict | None = None, search_filters: dict | None = None) -> RankedJob:
-    get = profile.get if isinstance(profile, dict) else lambda k, d=None: getattr(profile, k, d)
-    candidate_skills = {str(s).casefold() for s in (get("skills", []) or [])}
-    required = list(job.required_skills or [])
-    matched = [s for s in required if s.casefold() in candidate_skills]
-    missing = [s for s in required if s.casefold() not in candidate_skills]
-    skill = 100 * len(matched) / len(required) if required else 50.0
-    years = float(get("years_experience", 0) or 0)
-    candidate_level = "intern" if years < 1 else "entry" if years < 2 else "mid" if years < 5 else "senior"
-    job_level = job.experience_level.casefold()
-    level_order = {"intern": 0, "entry": 1, "junior": 1, "mid": 2, "intermediate": 2, "senior": 3, "lead": 4}
-    difference = abs(level_order.get(candidate_level, 1) - level_order.get(job_level, 1))
-    experience = {0: 100, 1: 65, 2: 30}.get(difference, 10)
-    filters = search_filters or {}
-    wanted_type = str(filters.get("job_type", "") or "").casefold()
-    preference = 100.0 if not wanted_type else (100.0 if wanted_type == job.job_type.casefold() else 35.0)
-    location_pref = str(filters.get("location", "") or "").casefold()
-    location = 50.0 if not location_pref else (100.0 if location_pref in job.location.casefold() else 25.0)
-    parts = {"skill": skill, "semantic": max(0.0, min(100.0, semantic_similarity * 100)), "experience": experience, "preference": preference, "location": location}
-    actual = weights or WEIGHTS
-    score = round(sum(parts[k] * actual[k] for k in WEIGHTS), 2)
-    return RankedJob(job, score, {k: round(v, 1) for k,v in parts.items()}, matched, missing)
-
-def rank_jobs(profile, jobs_with_similarity, weights: dict | None = None, search_filters: dict | None = None) -> list[RankedJob]:
-    return sorted([rank_job(profile, item.job, item.score, weights, search_filters) for item in jobs_with_similarity], key=lambda r: r.score, reverse=True)
+def rank_job(resume, prefs, job, similarity=None):
+    status, checks = evaluate(resume, prefs, job)
+    required = job.required_skills or []
+    have = skill_set(resume.skills)
+    matched = [s for s in required if next(iter(skill_set([s])), "") in have]
+    missing = [s for s in required if s not in matched]
+    # Preferred skills contribute only when no explicit requirements are available.
+    skill_basis = required or job.preferred_skills or []
+    skill_score = (len(skill_set(skill_basis) & have) / len(skill_set(skill_basis))
+                   if skill_set(skill_basis) else None)
+    exp = checks["experience"]["status"]
+    exp_score = (1.0 if exp == "eligible" else 0.0 if exp == "ineligible" else None)
+    edu = checks["education"]["status"]
+    edu_score = 1.0 if edu == "eligible" else None
+    pref_scores = [1.0 if checks[k]["status"] == "eligible" else 0.0
+                   for k in ("location","employment","workplace") if checks[k]["status"] != "unknown"]
+    if prefs.roles:
+        pref_scores.append(float(any(r.casefold() in job.title.casefold() for r in prefs.roles)))
+    if prefs.industries and getattr(job,"industry",None):
+        pref_scores.append(float(any(i.casefold() in job.industry.casefold() for i in prefs.industries)))
+    parts = {"skills":skill_score, "experience":exp_score,
+             "semantic":max(0,min(1,similarity)) if similarity is not None else None,
+             "preferences":sum(pref_scores)/len(pref_scores) if pref_scores else None,
+             "education":edu_score}
+    available = sum(WEIGHTS[k] for k,v in parts.items() if v is not None)
+    score = round(100 * sum(WEIGHTS[k]*v for k,v in parts.items() if v is not None)/available, 1) if available else 0
+    breakdown = {k:round(v*100,1) if v is not None else None for k,v in parts.items()}
+    reason = (f"{len(matched)} of {len(required)} required skills match." if required
+              else "Required skills are not specified.")
+    reason += " " + checks["experience"]["reason"]
+    return RankedJob(job, score, breakdown, matched, missing, status, checks, reason)

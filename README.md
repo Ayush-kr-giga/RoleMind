@@ -1,144 +1,126 @@
-# RoleMind
+# RoleMind v2
 
-RoleMind is a small AI-assisted job discovery and candidate matching demo. All 60 bundled job listings are **synthetic demonstration data**. They are not live, verified, or endorsed vacancies.
+RoleMind is a local, single-user job discovery and application tracking MVP. Upload a resume, review the extracted profile, set preferences, and discover real listings through JSearch. Recommendations use deterministic scoring with explanations. The optional assistant reads the same services.
 
 ## Features
 
-- First-visit onboarding collects the candidate profile before showing discovery or chat; returning users can edit it in Settings.
-- Candidate profile creation and updates stored in SQLite.
-- Pydantic-validated, duplicate-safe ingestion of JSON job records.
-- Semantic retrieval using Sentence Transformers and FAISS, with location, experience, job type, and active-job filters.
-- Deterministic compatibility score with configurable component weights, skill overlap, and missing-skill details.
-- One LangGraph tool-calling assistant with search, profile, ranking, job details, and saved-preference tools.
-- Lightweight retrieval metrics and deterministic ranking checks without pytest.
+- PDF and DOCX text extraction in memory, Groq structured extraction, editable review and manual profile entry.
+- Separate persistent job preferences and a local candidate identity.
+- Bounded JSearch searches, cursor pagination in the CLI, cached queries, normalized listings and freshness tracking.
+- Five home recommendations, searchable and filterable discovery, match explanations, and links to external postings.
+- Saved jobs and status tracking for interested, applied, interviewing, rejected and offer received.
+- Optional LangGraph assistant using the same recommendation and application services.
 
 ## Architecture
 
-```text
-Candidate Profile → Job Embeddings → FAISS Retrieval → Deterministic Ranking
-→ RAG Context → Groq LLM → LangGraph Agent → Streamlit
+Streamlit calls Python services directly. SQLite through SQLAlchemy is the source of truth. Alembic manages schema revisions. Provider adapters return validated job records to ingestion. The recommendation service loads the profile and preferences, retrieves candidates using Sentence Transformers and a fingerprinted FAISS cache, checks eligibility and ranks them in Python. Groq extracts resumes and handles conversation. The agent has read access to the active candidate's relevant information and stored jobs.
+
 ```
-
-SQLite stores profiles, preferences, and jobs through SQLAlchemy. The assistant's current conversation is temporary Streamlit session state; explicitly saved preferences persist in SQLite. The retriever fingerprints active job text and the embedding model, then reuses a disk-cached FAISS index while that data is unchanged. It rebuilds the cache after catalog or model changes, preventing stale search results. `scripts/build_index.py` prepares the same reproducible index for inspection or deployment.
-
-## Technology
-
-- Python and Streamlit for the app.
-- SQLite and SQLAlchemy for local persistence.
-- Sentence Transformers (`all-MiniLM-L6-v2`) for dense embeddings; FAISS inner product over normalized vectors for cosine similarity.
-- Pydantic for job-record validation.
-- Groq for optional language-model inference and LangGraph for the single tool-using assistant.
-- python-dotenv for local configuration.
+PDF / DOCX → local text → Groq → Pydantic → review → SQLite profile
+JSearch → adapter → validation / deduplication → SQLite jobs
+Profile + preferences + jobs → retrieval → eligibility / ranking → UI or assistant
+```
 
 ## Project structure
 
-```text
-RoleMind/
-├── app.py                     # Onboarding, discovery, assistant, and settings UI
-├── config.py                  # Environment and paths
-├── database.py                # SQLAlchemy engine/session
-├── models.py                  # Jobs and candidate profiles
-├── schemas.py                 # Pydantic job-record schema
-├── services/
-│   ├── ingestion.py           # Validation, normalization, idempotent upsert
-│   ├── embeddings.py          # Shared embedding model and job text
-│   ├── retrieval.py           # Filtered FAISS search
-│   ├── ranking.py             # Deterministic weighted ranking
-├── agent/
-│   ├── graph.py               # LangGraph assistant
-│   ├── state.py               # Typed conversation state
-│   └── tools.py               # Five database-backed tools
-├── data/
-│   ├── sample_jobs.json       # 60 synthetic jobs
-│   └── evaluation_data.json   # Small hand-labeled query relevance sets
-├── scripts/
-│   ├── generate_sample_data.py
-│   ├── ingest_jobs.py
-│   ├── build_index.py
-│   └── evaluate.py
-├── requirements.txt
-└── .env.example
-```
+- `app.py`, `ui.py`, `ui_profile.py` and `ui_components.py` contain the Streamlit entry point, workspace views, onboarding and shared visual components.
+- `schemas.py` and `models.py` define validated data and database records.
+- `providers/` contains the provider contract and JSearch adapter.
+- `services/` contains parsing, profiles, ingestion, indexing, matching and application tracking.
+- `agent/` contains the optional LangGraph interface and candidate-bound tools.
+- `migrations/` contains Alembic revisions.
+- `scripts/` contains synchronization, index building and fixture evaluation commands.
+- `data/` contains synthetic evaluation fixtures only.
+- `tests/` contains offline service and Streamlit startup checks.
 
-## Install and configure
+## Setup
 
-Use Python 3.11 or 3.12 for the broadest compatibility with the ML wheels.
+Use Python 3.12 on macOS for a broadly supported set of ML wheels. From the project directory in zsh, create a virtual environment if one does not already exist.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate       # Windows: .venv\Scripts\activate
+```zsh
+python3.12 -m venv .venv
+source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
-cp .env.example .env
+python -m pip install -r requirements-dev.txt
+[[ -f .env ]] || cp .env.example .env
 ```
 
-Set `GROQ_API_KEY` in `.env` to enable conversational tool calling. Without it, the app still supports local retrieval, ranking, and profile storage. `GROQ_MODEL` defaults to `openai/gpt-oss-120b`. `EMBEDDING_MODEL` defaults to `sentence-transformers/all-MiniLM-L6-v2`. `DATABASE_URL` is optional; default is the project-local `rolemind.db` SQLite file. Never commit `.env`.
+For an existing environment, activate it and install the updated requirements. Use `requirements.txt` instead of `requirements-dev.txt` if you do not need pytest.
 
-For Streamlit Community Cloud, add these values in the app's Secrets settings instead of uploading `.env`:
+## Configuration
 
-```toml
-GROQ_API_KEY = "your_rotated_groq_api_key"
-GROQ_MODEL = "openai/gpt-oss-120b"
-```
+Edit the local `.env` file. Never commit it.
 
-## Ingest, index, and run
+- `GROQ_API_KEY` enables resume extraction and the assistant.
+- `GROQ_MODEL` defaults to `openai/gpt-oss-120b`. Choose a model supporting Groq structured outputs.
+- `JSEARCH_API_KEY` enables live job search. This adapter uses the OpenWeb Ninja endpoint and its `x-api-key` header. A RapidAPI key requires a different authentication adapter.
+- `EMBEDDING_MODEL` defaults to `sentence-transformers/all-MiniLM-L6-v2`.
+- `DATABASE_URL` optionally overrides the project SQLite path.
+- `JOB_CACHE_HOURS`, `JOB_STALE_DAYS`, `JSEARCH_REQUEST_BUDGET`, `JSEARCH_DAILY_BUDGET` and `HTTP_TIMEOUT_SECONDS` control refresh and request limits. The daily budget counts attempted requests across sessions and resets at UTC midnight.
 
-```bash
-python scripts/ingest_jobs.py
-python scripts/build_index.py
+Get a key from [OpenWeb Ninja](https://www.openwebninja.com/api/jsearch) and consult its [API documentation](https://www.openwebninja.com/api/jsearch/docs) and usage terms. The app searches India by default. The CLI accepts a country code. Search results depend on upstream coverage and can include third-party application links.
+
+## Database and running
+
+Back up an existing database before upgrading. For the default local database, use SQLite's backup command while in the project directory.
+
+```zsh
+mkdir -p .cache/backups
+sqlite3 rolemind.db ".backup '.cache/backups/rolemind-before-upgrade.db'"
+python -m alembic upgrade head
 python -m streamlit run app.py
 ```
 
-Run these commands after activating `.venv`. To avoid accidentally using a globally installed Streamlit from another Python environment, you can invoke the project interpreter directly: `./.venv/bin/python -m streamlit run app.py` (Windows: `.venv\\Scripts\\python.exe -m streamlit run app.py`).
+Skip the backup command on a fresh installation. If using a different database path, back up that database instead. The app also upgrades to the current revision on startup. Revisions adopt the v1 tables, add v2 tables and columns, migrate available profile and preference data, and mark synthetic jobs inactive. Legacy rows and interaction records are retained. Downgrades require restoring a backup.
 
-The ingestion command is safe to rerun: record IDs are stable, and existing jobs are updated rather than duplicated. The index is rebuilt automatically when active job content or the embedding model changes. The embedding model is downloaded on first use, and the first search embeds the catalog and caches its FAISS index. Later searches reuse that index and only embed the query.
+The first existing profile by ID becomes the local identity. This is a single-user local demo. Anyone with access to the app or database can access that profile. Do not expose it as a multi-user service without authentication and authorization.
 
-## Deploy to GitHub and Streamlit Community Cloud
+## Resume extraction
 
-1. Create a GitHub repository and push this project with `app.py`, `requirements.txt`, `.streamlit/config.toml`, and the bundled `data/` directory at the repository root.
-2. In Streamlit Community Cloud, create an app from that GitHub repository, select branch `main`, set the app file to `app.py`, and choose Python 3.12 in Advanced settings.
-3. Add the `GROQ_API_KEY` and `GROQ_MODEL` values from the example below in the app's Secrets settings. Rotate any key that may have been exposed before adding it.
-4. Deploy and wait for the dependency build. The first job search downloads the embedding model and prepares the local FAISS cache.
+Upload a text-based PDF or DOCX of up to 8 MB. With consent, extracted text is sent to Groq. The app validates the response and checks extracted text against the document. Review and correct the fields before saving. Missing information stays empty. Important graduation and experience values require supporting excerpts. The application does not retain uploaded files or raw resume text. Reviewed profile fields and short evidence excerpts are stored locally. Scanned PDFs require a text version because OCR is unavailable.
 
-```toml
-GROQ_API_KEY = "your_rotated_groq_api_key"
-GROQ_MODEL = "openai/gpt-oss-120b"
+Manual entry remains available when Groq is unavailable. The first visit guides you through resume upload, profile review and optional job preferences. Returning visits open Home using the saved profile. Edit resume information and job preferences separately under My Profile. Settings controls default search filters and cache duration.
+
+## Using the workspace
+
+Home shows up to five ranked opportunities. Discover Jobs searches when you submit the search form, and lets you filter, sort and page through stored results. Open a job to inspect its requirements and compatibility checks. Save it or open its external application page. Update the tracking status in My Applications after applying. The AI Assistant uses the same stored recommendations and tracking records.
+
+Settings displays configuration status without exposing keys. Clearing a local profile requires confirmation and retains tracked applications. Resume upload supports text-based PDF and DOCX files up to 8 MB.
+
+## Job ingestion
+
+Home refreshes listings once per session when configured, subject to the persistent query cache. Discover Jobs searches on explicit submission. Refresh on Home bypasses the cache. Search requests have timeouts and a bounded attempt budget. A failed search does not close existing jobs. Listings not seen within the configured interval are considered stale. Published dates older than 90 days are also excluded from recommendations. A posting may close before the next refresh.
+
+```zsh
+python scripts/sync_jobs.py
+python scripts/sync_jobs.py --query "Python engineer in Bengaluru" --country in --pages 2 --freshness week
+python scripts/sync_jobs.py --force
+python scripts/build_index.py
 ```
 
-Community Cloud local files are not guaranteed to persist across app sessions or restarts. This MVP uses SQLite on local disk, so it is suitable as a portfolio demo; it does not provide durable profile storage. Profiles are scoped to a browser session and there are no user accounts.
+Create a profile first. Query pages are capped by the request budget. Provider IDs are unique within a source. Identical application destinations with the same title, company and location are collapsed conservatively. The app never submits an application. Opening a link does not change its tracking status.
 
-## Evaluation
+## Eligibility and scoring
 
-```bash
+Checks cover explicit experience, education, graduation, skills, location and employment preferences. Each check can be eligible, ineligible or unknown. Missing information stays unknown. Explicitly ineligible jobs are excluded from Home, and discovery can show them with their explanation. Fresher acceptance and preferred experience are distinguished from required experience where the source provides evidence.
+
+Initial weights are 40% skills, 20% experience, 20% semantic similarity, 15% preferences and 5% education. Available components are renormalized when information is missing. Scores are compatibility heuristics, not hiring probabilities. Skill aliases are normalized. The embedding model downloads on first use and the FAISS index is rebuilt when job text or the model changes. If semantic retrieval is unavailable, structured ranking continues without that component.
+
+## Tests and evaluation
+
+```zsh
+python -m pytest -q
 python scripts/evaluate.py
+python scripts/evaluate.py --semantic
 ```
 
-The script calculates Precision@5 and reciprocal rank (MRR) over the four query/label sets in `data/evaluation_data.json`. Labels are intentionally simple and describe which synthetic role families should be relevant; they are examples, not a production benchmark. It also checks deterministic score bounds and a skill-match ordering. Results are printed when the script runs; no metric values are claimed here.
+The test suite uses temporary SQLite databases and mocked external APIs. Streamlit workflow checks cover onboarding, navigation, job details and saving, status changes, profile editing and assistant recommendations. Semantic evaluation requires the embedding model. Evaluation reports Precision@5 and mean reciprocal rank on small synthetic fixtures. These results do not establish real-world matching quality.
 
-## Example searches
+## Limitations and future improvements
 
-- “AI engineering internship building Python RAG assistants”
-- “SQL dashboards and product metrics”
-- “Accessible frontend role using React”
-- “Python backend APIs and database work”
-
-In the assistant, try “Find AI engineering internships for someone with my profile,” “Show me remote opportunities,” or “I prefer jobs in Bangalore. Remember that.” The assistant only confirms preference updates when the SQLite tool reports a successful save.
-
-## App workflow
-
-On first launch, RoleMind opens on a welcome screen and asks for the candidate name, skills, and years of experience. Saving the profile opens the main app. Role description, location, experience level, and job type are entered with each Job Discovery search. Settings lets the candidate update their name, skills, and years of experience.
-
-## Scoring and grounding
-
-The default ranking formula uses skill match 35%, semantic similarity 30%, experience compatibility 15%, preference match 10%, and location compatibility 10%. Components are normalized to 0–100 and weights are defined in `services/ranking.py`. Match scores and matching or missing skills are calculated deterministically in Python; the LLM does not calculate recommendation scores.
-
-## Limitations and next steps
-
-- Listings are fabricated for demonstration; there is no live job feed.
-- Profiles are isolated by Streamlit browser session, but there are no user accounts. A new session starts a new profile; do not enter sensitive personal information.
-- Community Cloud's local files are not guaranteed to persist across sessions or app restarts, so the SQLite profile store is suitable for this demo only.
-- Dense retrieval rebuilds all active job vectors per query to guarantee freshness, which is appropriate for this small catalog but expensive at scale.
-- Experience, preference, and location scoring are deliberately simple heuristics.
-- Preferences saved through the assistant are stored as notes in SQLite for future conversations. Search filters are entered in Job Discovery and affect that search directly.
-- Groq and first-time model downloads require network access. Without Groq, the chat assistant explains that it cannot perform conversational operations; job search and ranking remain available.
-- The evaluation labels and checks are small demonstration checks, not a measure of production quality.
+- JSearch requires a key and may return incomplete, duplicate or stale postings. Availability and application links cannot be guaranteed.
+- Provider fields and conservative text rules provide incomplete eligibility information. Review original postings for requirements.
+- The app has no account system, scheduled background worker or automatic submission.
+- Resume parsing excludes OCR and complex document layouts may lose text.
+- SQLite and the FAISS cache are local files. Back them up as appropriate.
+- Evaluate real India coverage, provider costs and ranking quality with representative labeled data before a wider release.
